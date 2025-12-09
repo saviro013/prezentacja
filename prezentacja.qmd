@@ -1,0 +1,131 @@
+---
+title: "prezentacja"
+bibliography: references.bib
+execute:
+  echo: true
+format: 
+  revealjs:
+    theme: [default, style/theme.scss]
+    css: style/theme.css
+    html-math-method: mathml
+    margin-left: '3rem'
+    slide-number: true
+    navigation-mode: linear
+    embed-resources: true 
+    toc: false
+    toc-depth: 1
+    toc-title: "Plan przedmiotu"
+    show-slide-number: all
+    pdf-max-pages-per-slide: 1
+    code-block-bg: true
+    highlight-style: arrow
+progress: true
+menu: true
+smaller: true
+scrollable: false
+margin: 0.1
+revealOptions:
+  width: 1280
+  height: 720
+disable-layout: false
+transition: fade
+transition-speed: default
+engine: knitr
+---
+
+## wprowadzenie do zestawu danych `mtcars` -- pochodzenie
+ 
+* **źródło:** testy drogowe samochodów magazynu Motor Trend (1973–74).
+* **obserwacje:** dane dotyczą **32** modeli samochodów.
+* **zmienne:** zawiera **11** kluczowych cech (np. zużycie paliwa, moc, masa, typ skrzyni biegów).
+ 
+> **Cel Analizy:** zrozumienie, które cechy konstrukcyjne pojazdu (np. masa, moc, skrzynia biegów) mają największy wpływ na zużycie paliwa ($\text{mpg}$).
+
+## zmienne w zestawie danych
+ 
+najważniejsze zmienne, które będziemy analizować:
+ 
+| zmienna | opis | typ |
+| :--- | :--- | :--- |
+| **mpg** | zużycie paliwa (Miles per Gallon) | Liczbowa |
+| **cyl** | liczba cylindrów (4, 6, 8) | Kategoryczna |
+| **disp** | pojemność silnika (Displacement) | Liczbowa |
+| **hp** | moc silnika (Gross Horsepower) | Liczbowa |
+| **wt** | masa pojazdu (Weight/1000 lbs) | Liczbowa |
+| **am** | skrzynia biegów (0=Auto, 1=Manual) | Binarna |
+
+## pierwsze obserwacje
+ 
+```{r, echo=FALSE}
+library(dplyr)
+mtcars %>%
+  select(mpg, cyl, disp, hp, wt, am) %>%
+  head() %>%
+  knitr::kable(
+    caption = "fragment zestawu danych mtcars",
+    digits = 2,
+    align = 'c'
+  )
+```
+
+## statystyki opisowe (mpg, hp, wt)
+ 
+```{qmd, echo=FALSE}
+## podsumowanie kluczowych miar
+ 
+statystyki opisowe dla zużycia paliwa ($\text{mpg}$), mocy ($\text{hp}$) i masy ($\text{wt}$):
+```
+ 
+```{r, echo=FALSE}
+mtcars %>%
+  select(mpg, hp, wt) %>%
+  summary() %>%
+  knitr::kable(
+    caption = "statystyki opisowe dla mpg, hp i wt",
+    digits = 2,
+    align = 'c'
+  )
+```
+
+## rozkład zużycia paliwa ($\text{mpg}$)
+ 
+```{qmd, echo=FALSE}
+## rozkład zmiennej 'mpg'
+ 
+**histogram** ukazuje, jak często występują poszczególne wartości $\text{mpg}$.
+```
+ 
+```{r, echo=FALSE}
+library(ggplot2)
+ggplot(mtcars, aes(x = mpg)) +
+  geom_histogram(binwidth = 2, fill = "#1F78B4", color = "white") +
+  labs(
+    title = "rozkład Zużycia Paliwa (mpg)",
+    x = "zużycie Paliwa (mpg)",
+    y = "liczba Samochodów"
+  ) +
+  theme_minimal()
+```
+  
+wniosek: rozkład jest lekko prawoskośny (dodatnia skośność), z większą koncentracją samochodów w obszarze niższego zużycia paliwa (ok. 15-22 mpg).
+
+## zależność mpg vs. hp (wykres punktowy)
+ 
+```{qmd, echo=FALSE}
+## moc silnika a zużycie paliwa
+```
+ 
+```{r,echo=FALSE}
+ggplot(mtcars, aes(x = hp, y = mpg)) +
+  geom_point(color = "#E31A1C", size = 3) +
+  geom_smooth(method = "lm", se = FALSE, color = "black") +
+  labs(
+    title = "Zależność mpg od Mocy Silnika (hp)",
+    x = "Moc Silnika (hp)",
+    y = "Zużycie Paliwa (mpg)"
+  ) +
+  theme_light()
+```
+
+analiza: widać wyraźną, negatywną korelację - im większa moc silnika (hp), tym niższe zużycie paliwa (mpg).
+ 
