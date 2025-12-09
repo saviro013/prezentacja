@@ -129,3 +129,29 @@ ggplot(mtcars, aes(x = hp, y = mpg)) +
 
 analiza: widać wyraźną, negatywną korelację - im większa moc silnika (hp), tym niższe zużycie paliwa (mpg).
  
+ ## wpływ skrzyni biegów (wykres pudełkowy)
+ 
+```{qmd,echo= FALSE}
+## efektywność paliwowa: auto vs. manual
+ 
+**porównanie mediany $\text{mpg}$ dla automatycznej i manualnej skrzyni biegów ($\text{am}$).**
+```
+ 
+```{r,echo=FALSE}
+mtcars$am_label <- factor(mtcars$am, levels = c(0, 1), labels = c("Automatyczna", "Manualna"))
+ 
+ggplot(mtcars, aes(x = am_label, y = mpg, fill = am_label)) +
+  geom_boxplot() +
+  labs(
+    title = "porównanie mpg wg typu skrzyni biegów",
+    x = "typ skrzyni biegów",
+    y = "zużycie paliwa (mpg)"
+  ) +
+  theme_bw() +
+  scale_fill_manual(values = c("Automatyczna" = "#33A02C", "Manualna" = "#FB9A99")) +
+  theme(legend.position = "none")
+```
+
+wniosek: manualne skrzynie biegów wykazują wyższe mediany mpg i mniejszą zmienność niż automatyczne, sugerując lepszą efektywność.
+ 
+ 
